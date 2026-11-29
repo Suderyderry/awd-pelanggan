@@ -20,6 +20,10 @@ lewat GitHub Actions. Terhubung ke Supabase dan panel admin AWD (https://suderyd
 ## Diskon produk
 Berlaku bila jumlah dibeli >= Minimal Jumlah Pembelian (pcs). Dihitung di database (`awd_pesan`).
 
+## Ikon aplikasi
+Diambil dari `assets/icon-only.png`, `assets/icon-foreground.png`, dan `assets/icon-background.png` (masing-masing 1024x1024).
+Ganti ketiga file itu lalu commit untuk mengubah ikon; ikon dibuat otomatis saat build.
+
 ## Langkah
 1. Supabase > SQL Editor: jalankan `supabase/1_bersihkan_database.sql` (jika mengulang) lalu `supabase/2_pasang_database.sql`.
 2. Supabase > Authentication > Providers > Email: Allow new users to sign up = ON, Confirm email = OFF.
