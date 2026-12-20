@@ -1164,3 +1164,6 @@ grant execute on function awd_mitra_daftar(jsonb) to authenticated;
 -- Logo dan header bawaan lebih besar (hanya bila masih memakai ukuran awal 64)
 update pengaturan set data = data || '{"ls": 96, "h": 200}'::jsonb where kunci = 'tampilan_customer' and coalesce(data->>'ls','64') = '64';
 update pengaturan set data = data || '{"ls": 80, "h": 170}'::jsonb where kunci in ('tampilan_merchant','tampilan_driver') and coalesce(data->>'ls','64') = '64';
+
+-- Muat ulang cache skema API agar fungsi dan view baru langsung dikenali aplikasi
+notify pgrst, 'reload schema';

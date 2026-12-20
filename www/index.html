@@ -321,5 +321,7 @@ async function cairS(){await loadSaldo(1);if(!SLD)return toast('Saldo belum ters
 async function cairKirim(){const j=parseInt(V('cj').replace(/\D/g,''))||0;if(!V('cb').trim()||!V('cn').trim())return er('Lengkapi data rekening');if(j<SLD.min)return er('Minimal pencairan '+rp(SLD.min));if(j>SLD.saldo)return er('Saldo tidak cukup');
 try{await sb('/rest/v1/rpc/awd_cair',{m:'POST',b:{a:{bank:V('cb').trim(),no:V('cn').trim(),nama:V('ca').trim(),jumlah:j}}});closeS();await loadSaldo(1);render();toast('Pengajuan pencairan terkirim, menunggu persetujuan admin')}catch(e){er(e.message||'Gagal mengajukan')}}
 function bantuanS(){const b=BNT||{};const wa=String(b.wa||'').replace(/\D/g,'').replace(/^0/,'62');sheet(`<h3>❓ Bantuan</h3>${wa?`<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 Hubungi via WhatsApp</a>`:''}${b.email?`<p class="m">Email: ${esc(b.email)}</p>`:''}${b.jam?`<p class="m">Jam layanan: ${esc(b.jam)}</p>`:''}${(b.faq||[]).map(f=>`<details style="margin:8px 0"><summary><b>${esc(f.q)}</b></summary><p class="m">${esc(f.a)}</p></details>`).join('')||'<p class="m">Belum ada informasi bantuan.</p>'}`)}
+/* Mode tersambung server: tidak menampilkan toko, banner, atau pengguna contoh bawaan */
+try{if(remote()){MR=[];BNR=[];U=U.filter(u=>u.hp!='081316265131')}}catch(e){}
 render();boot();
 </script></body></html>
